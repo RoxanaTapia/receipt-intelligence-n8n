@@ -1,8 +1,8 @@
-# Local full-stack integration runbook
+# Run it with the API
 
-**Module 5 (Integration)** — one place to start both apps, share the receipt folder, run a sample PDF, and see an API response in n8n.
+One place to start both apps, share the receipt folder, run a sample PDF, and see an API response in the editor.
 
-📌 This is the **demo recipe**. Env details and node-level contract live in [n8n-setup.md](n8n-setup.md#n8n--api-integration-contract). API analytics and Q&A guides stay in the sibling repo — link only, do not duplicate.
+Env details and the node-level contract live in [n8n-setup.md](n8n-setup.md#n8n--api-integration-contract). Analytics and question guides stay in the API repo. This page links them.
 
 ```mermaid
 flowchart TB
@@ -20,18 +20,18 @@ flowchart TB
 
 | Topic | Module |
 |-------|--------|
-| Cloud deploy, CI/CD, secrets at scale | **7 — Delivery** ([receipt-intelligence-demo](https://github.com/RoxanaTapia/receipt-intelligence-demo)) |
+| Cloud deploy, CI/CD, secrets at scale | Owned by [receipt-intelligence-demo](https://github.com/RoxanaTapia/receipt-intelligence-demo) |
 
 ## Prerequisites
 
-- Sibling clones under one parent folder (layout in [setup — shared disk](n8n-setup.md#n8n--api-integration-contract))
+- Sibling clones under one parent folder (layout in [shared disk](n8n-setup.md#n8n--api-integration-contract))
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) for n8n
 - Python 3.11+ for the API
 - `ANTHROPIC_API_KEY` in **both** apps: n8n (Claude extract/categorize) and the API (`POST /questions`)
 
 ## 1. Start n8n + API
 
-Confirm `RECEIPT_DATA_PATH` on the API points at this repo’s [`data/receipts/`](../data/README.md) — defaults are in the [API `.env.example`](https://github.com/RoxanaTapia/receipt-intelligence-api/blob/main/.env.example).
+Confirm `RECEIPT_DATA_PATH` on the API points at this repo’s [`data/receipts/`](../data/README.md). Defaults are in the [API `.env.example`](https://github.com/RoxanaTapia/receipt-intelligence-api/blob/main/.env.example).
 
 ### n8n (Docker)
 
@@ -60,13 +60,13 @@ OpenAPI UI: [http://localhost:8000/docs](http://localhost:8000/docs). More: [API
 
 ## 2. `API_BASE_URL` for n8n in Docker
 
-n8n inside Docker must reach the API on the host — use `API_BASE_URL=http://host.docker.internal:8000` (default in `.env.example`). Host curls use `http://localhost:8000`.
+n8n inside Docker must reach the API on the host. Use `API_BASE_URL=http://host.docker.internal:8000` (default in `.env.example`). Host curls use `http://localhost:8000`.
 
-Details: [setup — reachability](n8n-setup.md#api_base_url-reachability).
+Details: [reachability](n8n-setup.md#api_base_url-reachability).
 
 ## 3. Import, run, and read the API response in n8n
 
-Disk is the ingest handoff; HTTP after persist is coverage smoke → analytics summary → fixed demo Q&A. We do **not** POST receipt JSON to the API for ingest — see [setup — contract](n8n-setup.md#n8n--api-integration-contract).
+The file on disk is the handoff. After it is saved, the workflow checks coverage, then the analytics summary, then one fixed demo question. The receipt JSON is not uploaded. See [the contract](n8n-setup.md#n8n--api-integration-contract).
 
 ### Import and run
 
@@ -110,7 +110,7 @@ curl "http://localhost:8000/analytics/summary?preset=last_N_days&n_days=90"
 curl -s http://localhost:8000/questions \
   -H 'Content-Type: application/json' \
   -d '{"question":"How much did I spend on food last month?"}'
-# needs API ANTHROPIC_API_KEY — same fixed question as the demo node
+# needs API ANTHROPIC_API_KEY, the same fixed question as the demo node
 ```
 
 ## Related docs

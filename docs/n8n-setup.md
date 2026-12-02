@@ -1,6 +1,6 @@
-# n8n Docker Setup
+# Run it locally
 
-Self-hosted n8n for local development in the Receipt Intelligence System.
+Start the editor on your machine, import a workflow, and run a sample receipt.
 
 ## Prerequisites
 
@@ -67,7 +67,7 @@ See `.env.example` for a copy-paste template.
 
 ## n8n ↔ API integration contract
 
-📌 **Demo recipe (start both apps, sample PDF → API in n8n):** [integration.md](integration.md).
+**Demo recipe (start both apps, sample PDF → API in n8n):** [integration.md](integration.md).
 
 Local integration uses **two channels** with different jobs:
 
@@ -76,7 +76,7 @@ Local integration uses **two channels** with different jobs:
 | **Shared disk** | n8n **writes** categorized JSON; the API **reads** the same folder | ✅ In use |
 | **HTTP** (`API_BASE_URL`) | After persist: coverage smoke, analytics summary, then fixed demo Q&A (`POST /questions`) | ✅ Wired in [`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) |
 
-📌 We do **not** POST receipt JSON to the API for ingest. Files on disk are the handoff. The demo Q&A step posts a **fixed** question only — not free-form chat.
+Files on disk are the handoff. The workflow does not upload the receipt JSON. The demo question step posts one fixed question.
 
 ### Shared disk (`data/receipts/` ↔ `RECEIPT_DATA_PATH`)
 
@@ -168,7 +168,7 @@ HTTP Request nodes use a **5s timeout**, **continue-on-fail**, and **bounded ret
 | API up but empty store / persisted file missing from coverage | **`Set — Empty Coverage`** | `valid: false`, `stage: "coverage"` — stops before summary/Q&A (no fake analytics success; **not** retried as a transport blip) |
 | Missing API `ANTHROPIC_API_KEY` on demo Q&A | **`Set — API Error`** | Same API error branch after `POST /questions` |
 
-📌 A successful write under `data/receipts/` stays on disk in all of these cases — including while HTTP retries run and after a final API error.
+A successful write under `data/receipts/` stays on disk in all of these cases, including while HTTP retries run and after a final API error.
 
 Full local full-stack runbook: [integration.md](integration.md).
 
@@ -215,7 +215,7 @@ To try another allowlisted sample via webhook, pass `{ "sample": "<id>" }` (see 
 
 ### Demo sample webhook
 
-📌 **Visitor vs operator:** the portfolio demo UX calls this webhook over **Compose service DNS** after the visitor uploads a known sample. Operators keep using **Manual Trigger** in the n8n UI. n8n is the engine, not the product UI.
+**Visitor vs operator:** the portfolio demo UX calls this webhook over **Compose service DNS** after the visitor uploads a known sample. Operators keep using **Manual Trigger** in the n8n UI. n8n is the engine, not the product UI.
 
 | Item | Value |
 |------|--------|
