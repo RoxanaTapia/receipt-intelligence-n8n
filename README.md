@@ -1,6 +1,6 @@
-# Receipt lines
+# Receipt Intelligence workflows
 
-See a category on every line, then ask spending questions in plain language.
+Read a receipt PDF and put a category on every line.
 
 [Receipt Intelligence](https://github.com/RoxanaTapia/receipt-intelligence-demo) · [Live demo](https://receipt-intelligence.roxanatapia.dev/) · [Watch the demo](https://youtu.be/m2YzXVfSf6c) · [Read the case](https://roxanatapia.dev/cases/receipts/)
 
@@ -31,8 +31,8 @@ flowchart LR
 ```
 
 - A receipt PDF is where it starts.
-- These workflows pull the text in plain code, hosted AI reads the merchant, the date, and each line and puts a category on every line, and plain code saves the record once that shape checks out.
-- The totals are added from those saved lines, and if the receipts do not contain the spend, the answer says so.
+- Plain code pulls the text off the page. Hosted AI adds a category on every line. Plain code saves the record.
+- Those saved lines are what later totals are added from.
 
 ## 🧩 The problem
 
@@ -57,7 +57,7 @@ docker-compose.yml             Local editor
 .env.example                   Names only. Secrets stay in .env
 ```
 
-Plain code checks the merchant, the date, the total, and a category on every line before the file is written. A category is one of food, snacks, drinks, household, or other. That file is what the totals are added from.
+Plain code checks that the record has a merchant, a date, and a category on every line before the file is written. A category is one of food, snacks, drinks, household, or other. That file is what the totals are added from.
 
 ## 🛠️ How I work
 
@@ -79,7 +79,7 @@ cd receipt-intelligence-n8n
 cp .env.example .env
 ```
 
-Set `N8N_BASIC_AUTH_PASSWORD` in `.env`. Set `ANTHROPIC_API_KEY` before you run a receipt. The workflows call Claude.
+Set `N8N_BASIC_AUTH_PASSWORD` in `.env`. Set `ANTHROPIC_API_KEY` before you run a receipt. The workflows call hosted AI.
 
 ```bash
 docker compose up -d
