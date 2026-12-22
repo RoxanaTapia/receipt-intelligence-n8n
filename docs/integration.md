@@ -27,7 +27,7 @@ flowchart TB
 - Sibling clones under one parent folder (layout in [shared disk](n8n-setup.md#n8n--api-integration-contract))
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) for n8n
 - Python 3.11+ for the API
-- `ANTHROPIC_API_KEY` in **both** apps: n8n (Claude extract/categorize) and the API (`POST /questions`)
+- A Hosted AI API key in **both** apps: n8n (`HOSTED_AI_API_KEY`, then the n8n credential) and the API (`POST /questions`)
 
 ## 1. Start n8n + API
 
@@ -38,7 +38,7 @@ Confirm `RECEIPT_DATA_PATH` on the API points at this repo’s [`data/receipts/`
 From `receipt-intelligence-n8n/`:
 
 ```bash
-cp .env.example .env   # set N8N_BASIC_AUTH_PASSWORD and ANTHROPIC_API_KEY
+cp .env.example .env   # set N8N_BASIC_AUTH_PASSWORD and HOSTED_AI_API_KEY
 docker compose up -d
 ```
 
@@ -52,7 +52,7 @@ From `receipt-intelligence-api/`:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # confirm RECEIPT_DATA_PATH; set ANTHROPIC_API_KEY for Q&A
+cp .env.example .env   # confirm RECEIPT_DATA_PATH; set the API Hosted AI API key for Q&A
 uvicorn app.main:app --reload
 ```
 
@@ -70,7 +70,7 @@ The file on disk is the handoff. After it is saved, the workflow checks coverage
 
 ### Import and run
 
-1. Import [`workflows/receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) (see [Import a workflow](n8n-setup.md#import-a-workflow)).
+1. Import [`workflows/receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) (see [Import a workflow](n8n-setup.md#import-a-workflow)). Attach credential `Hosted AI — Receipt Intelligence` on both Hosted AI nodes.
 2. Confirm Compose bind-mounts `samples/receipts/` → `/home/node/.n8n-files/samples` (see [docker-compose.yml](../docker-compose.yml)). Recreate if you upgraded from a pre-mount setup: `docker compose up -d`.
 3. **Operator path:** open the workflow → **Execute workflow** (Manual Trigger). Default sample is `03-small`.
 4. **Demo path:** activate the workflow, then `POST` the [demo sample webhook](n8n-setup.md#demo-sample-webhook) (Compose DNS `http://n8n:5678/...`).
@@ -110,7 +110,7 @@ curl "http://localhost:8000/analytics/summary?preset=last_N_days&n_days=90"
 curl -s http://localhost:8000/questions \
   -H 'Content-Type: application/json' \
   -d '{"question":"How much did I spend on food last month?"}'
-# needs API ANTHROPIC_API_KEY, the same fixed question as the demo node
+# needs the API Hosted AI API key, the same fixed question as the demo node
 ```
 
 ## Related docs

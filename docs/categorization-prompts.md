@@ -1,25 +1,25 @@
 # Categorization prompts
 
-Production Claude prompt for line-item categorization in Module 3.
+Production hosted AI prompt for line-item categorization in Module 3.
 
 **Upstream:** normalized receipt JSON from Module 2 — see [pdf-extraction.md](pdf-extraction.md).
 
 **Contract:** category taxonomy and output schema in [categorization-schema.md](categorization-schema.md).
 
-**Runtime:** distilled prompt in **`Claude — Categorize Line Items`** inside [`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json).
+**Runtime:** distilled prompt in **`Hosted AI — Categorize Line Items`** inside [`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json).
 
 ## Role of this document
 
 | Consumer | How it uses this doc |
 |----------|----------------------|
 | **Humans / agents** | Full prompt text, few-shot rationale, copy-paste source for the n8n node |
-| **Claude at runtime** | Receives the short prompt embedded in the workflow — not this markdown file |
+| **Hosted AI at runtime** | Receives the short prompt embedded in the workflow — not this markdown file |
 
 When updating the prompt, change this doc first, then sync the workflow export.
 
 ## Three-layer structure
 
-Follows [n8n-claude-standards.md](n8n-claude-standards.md):
+Follows [n8n-workflow-standards.md](n8n-workflow-standards.md):
 
 | Layer | Purpose |
 |-------|---------|
@@ -61,7 +61,7 @@ These examples target labels that are easy to misclassify without explicit guida
 
 ## Production prompt
 
-Copy into **`Claude — Categorize Line Items`** (expression mode — leading `=`):
+Copy into **`Hosted AI — Categorize Line Items`** (expression mode — leading `=`):
 
 ```text
 ## System
@@ -114,7 +114,7 @@ Return the full receipt JSON with category on each line item. Preserve merchant,
 
 - [Categorization schema](categorization-schema.md) — taxonomy and JSON contract
 - [Categorization test matrix](categorization-test-matrix.md) — edge-case verification
-- [n8n + Claude standards](n8n-claude-standards.md) — three-layer pattern and node naming
+- [n8n workflow standards](n8n-workflow-standards.md) — three-layer pattern and node naming
 - [PDF extraction pipeline](pdf-extraction.md) — upstream extraction
 - [Categorization pipeline](categorization.md) — categorize → persist
 - [Docs index](README.md) — reading order

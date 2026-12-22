@@ -14,12 +14,12 @@ Optional tooling: [GitHub CLI](https://cli.github.com/) (`gh`), [Cursor](https:/
 
 | Module | Focus |
 |--------|-------|
-| **1 — Foundations** | Agent workflow, Docker n8n, first workflow, Claude standards, README ✅ |
-| **2 — Receipt ingestion** | PDF intake and Claude extraction in n8n ✅ |
+| **1 — Foundations** | Agent workflow, Docker n8n, first workflow, workflow standards, README ✅ |
+| **2 — Receipt ingestion** | PDF intake and hosted AI extraction in n8n ✅ |
 | **3 — Data & categorization** | Structured storage, categories, validation ✅ |
 | **4 — Analytics & Q&A** | [`receipt-intelligence-api`](https://github.com/RoxanaTapia/receipt-intelligence-api) — FastAPI analytics and Q&A ✅ |
 | **5 — Integration** | n8n ↔ API wiring + [local full-stack runbook](integration.md) ✅ |
-| **6 — Reliability** | Claude parse/categorization retries ✅ · Post-persist API HTTP retries ✅ |
+| **6 — Reliability** | Hosted AI parse/categorization retries ✅ · Post-persist API HTTP retries ✅ |
 | **7 — Delivery** | Live demo / deploy — owned by [`receipt-intelligence-demo`](https://github.com/RoxanaTapia/receipt-intelligence-demo) (API [Dockerfile #25](https://github.com/RoxanaTapia/receipt-intelligence-api/issues/25) supports Compose) |
 
 ## Operating locally

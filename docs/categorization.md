@@ -1,6 +1,6 @@
 # Categorization pipeline
 
-End-to-end guide: normalized receipt JSON → Claude categorization → validated categorized JSON on disk.
+End-to-end guide: normalized receipt JSON → hosted AI categorization → validated categorized JSON on disk.
 
 **Workflow:** [`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) (`Receipt — Ingest PDF`)
 
@@ -12,7 +12,7 @@ End-to-end guide: normalized receipt JSON → Claude categorization → validate
 Manual Trigger
   → … (PDF extraction + validate)
   → Set — Normalized Receipt
-  → Claude — Categorize Line Items
+  → Hosted AI — Categorize Line Items
   → Code — Parse Categorization JSON
   → IF — Categorization Parse OK
   → Code — Validate Categories
@@ -28,17 +28,17 @@ Categorization ends at **persist**. After a successful write, the same workflow 
 | Stage | Node | Role |
 |-------|------|------|
 | Input | `Set — Normalized Receipt` | Validated extracted receipt JSON |
-| AI | `Claude — Categorize Line Items` | Add `category` to each `line_items[]` entry |
-| Parse | `Code — Parse Categorization JSON` | Parse Claude output; set `parseOk` |
+| AI | `Hosted AI — Categorize Line Items` | Add `category` to each `line_items[]` entry |
+| Parse | `Code — Parse Categorization JSON` | Parse hosted AI output; set `parseOk` |
 | Branch | `IF — Categorization Parse OK` | Route on `parseOk === true` |
 | Validate | `Code — Validate Categories` | Schema + taxonomy check; set `valid` |
 | Branch | `IF — Valid Categories` | Route on `valid === true` |
-| Retry | `Code — Decide Categorize Retry` → `IF — Categorize Retry` | On parse/validation failure: re-ask Claude up to 3 attempts, else error Set |
+| Retry | `Code — Decide Categorize Retry` → `IF — Categorize Retry` | On parse/validation failure: re-ask hosted AI up to 3 attempts, else error Set |
 | Persist | `Set — Categorized Receipt` → `Code — Build Receipt File` → `Write File — Persist Receipt JSON` | Canonical JSON + hash + timestamps → disk |
 
 ## Error path
 
-Claude categorize allows **at most 3 attempts** (1 initial + 2 retries) for the categorize Claude path. Parse or validation failure with attempts remaining re-invokes **`Claude — Categorize Line Items`** with the receipt rehydrated from **`Set — Normalized Receipt`**. After 3 failures, the run ends on **`Set — Categorization Error`**:
+Hosted AI categorize allows **at most 3 attempts** (1 initial + 2 retries) for the categorize hosted AI path. Parse or validation failure with attempts remaining re-invokes **`Hosted AI — Categorize Line Items`** with the receipt rehydrated from **`Set — Normalized Receipt`**. After 3 failures, the run ends on **`Set — Categorization Error`**:
 
 | Field | Meaning |
 |-------|---------|
@@ -83,7 +83,7 @@ Required fields after categorization and persistence:
 | `extracted_at` | No | ISO-8601 UTC; set at write time |
 | `categorized_at` | No | ISO-8601 UTC; set at write time |
 
-**Hash rule:** `category` on each line item is included in the content hash. Identical categories → same filename → overwrite with updated timestamps. Different categories (e.g. Claude drift) → new hash → new file.
+**Hash rule:** `category` on each line item is included in the content hash. Identical categories → same filename → overwrite with updated timestamps. Different categories (e.g. hosted AI drift) → new hash → new file.
 
 Filename pattern, re-runs, and merchant variance: [`data/README.md`](../data/README.md).
 
@@ -116,4 +116,4 @@ Runtime JSON appears on the host at `data/receipts/` (bind-mounted from the cont
 | [data/README.md](../data/README.md) | Receipt JSON store |
 | [samples/README.md](../samples/README.md) | Sample PDFs |
 | [categorization-schema.md](categorization-schema.md) | Taxonomy and output schema |
-| [n8n-claude-standards.md](n8n-claude-standards.md) | Claude vs deterministic nodes |
+| [n8n-workflow-standards.md](n8n-workflow-standards.md) | Hosted AI vs deterministic nodes |

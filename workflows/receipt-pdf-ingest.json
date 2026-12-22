@@ -19,7 +19,7 @@
     },
     {
       "parameters": {
-        "content": "## Extract\nClaude reads the receipt, then parse, validate, and retry.",
+        "content": "## Extract\nHosted AI reads the receipt, then parse, validate, and retry.",
         "height": 576,
         "width": 2352,
         "color": 4
@@ -35,7 +35,7 @@
     },
     {
       "parameters": {
-        "content": "## Categorize\nClaude adds categories, then parse, validate, and retry.",
+        "content": "## Categorize\nHosted AI adds categories, then parse, validate, and retry.",
         "height": 576,
         "width": 2448,
         "color": 5
@@ -146,17 +146,17 @@
         832
       ],
       "id": "aaf76150-db46-4817-bd99-3d8d40bb3aa8",
-      "name": "Claude — Extract Receipt",
+      "name": "Hosted AI — Extract Receipt",
       "credentials": {
         "anthropicApi": {
           "id": "1ly0gyOA8jc5WLtJ",
-          "name": "Anthropic — Receipt Intelligence"
+          "name": "Hosted AI — Receipt Intelligence"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "// Each loop has its own attempt count, so they stay two nodes.\nfunction currentExtractAttempt() {\n  try {\n    if ($('Code — Decide Extract Retry').isExecuted) {\n      const n = $('Code — Decide Extract Retry').first().json.extractAttempt;\n      if (typeof n === 'number' && n >= 1) return n;\n    }\n  } catch (_) { /* Decide never ran this execution */ }\n  return 1;\n}\n\nconst extractAttempt = currentExtractAttempt();\nconst raw = $input.first().json.content?.[0]?.text ?? $input.first().json.text ?? '';\n\nif (!raw.trim()) {\n  return [{ json: { parseOk: false, errors: ['Empty response from Claude'], stage: 'parse', extractAttempt } }];\n}\n\ntry {\n  const data = JSON.parse(raw.trim());\n  if (typeof data !== 'object' || data === null || Array.isArray(data)) {\n    return [{ json: { parseOk: false, errors: ['Parsed JSON must be an object'], stage: 'parse', extractAttempt } }];\n  }\n  return [{ json: { parseOk: true, data, extractAttempt } }];\n} catch (error) {\n  return [{ json: { parseOk: false, errors: [`Invalid JSON: ${error.message}`], stage: 'parse', extractAttempt } }];\n}"
+        "jsCode": "// Each loop has its own attempt count, so they stay two nodes.\nfunction currentExtractAttempt() {\n  try {\n    if ($('Code — Decide Extract Retry').isExecuted) {\n      const n = $('Code — Decide Extract Retry').first().json.extractAttempt;\n      if (typeof n === 'number' && n >= 1) return n;\n    }\n  } catch (_) { /* Decide never ran this execution */ }\n  return 1;\n}\n\nconst extractAttempt = currentExtractAttempt();\nconst raw = $input.first().json.content?.[0]?.text ?? $input.first().json.text ?? '';\n\nif (!raw.trim()) {\n  return [{ json: { parseOk: false, errors: ['Empty response from hosted AI'], stage: 'parse', extractAttempt } }];\n}\n\ntry {\n  const data = JSON.parse(raw.trim());\n  if (typeof data !== 'object' || data === null || Array.isArray(data)) {\n    return [{ json: { parseOk: false, errors: ['Parsed JSON must be an object'], stage: 'parse', extractAttempt } }];\n  }\n  return [{ json: { parseOk: true, data, extractAttempt } }];\n} catch (error) {\n  return [{ json: { parseOk: false, errors: [`Invalid JSON: ${error.message}`], stage: 'parse', extractAttempt } }];\n}"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -747,17 +747,17 @@
         1504
       ],
       "id": "b48e6e7b-3137-43b1-adf1-84978c1262ed",
-      "name": "Claude — Categorize Line Items",
+      "name": "Hosted AI — Categorize Line Items",
       "credentials": {
         "anthropicApi": {
           "id": "1ly0gyOA8jc5WLtJ",
-          "name": "Anthropic — Receipt Intelligence"
+          "name": "Hosted AI — Receipt Intelligence"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "// Each loop has its own attempt count, so they stay two nodes.\nfunction currentCategorizeAttempt() {\n  try {\n    if ($('Code — Decide Categorize Retry').isExecuted) {\n      const n = $('Code — Decide Categorize Retry').first().json.categorizeAttempt;\n      if (typeof n === 'number' && n >= 1) return n;\n    }\n  } catch (_) { /* Decide never ran this execution */ }\n  return 1;\n}\n\nconst categorizeAttempt = currentCategorizeAttempt();\nconst raw = $input.first().json.content?.[0]?.text ?? $input.first().json.text ?? '';\n\nif (!raw.trim()) {\n  return [{ json: { parseOk: false, errors: ['Empty response from Claude'], stage: 'parse', categorizeAttempt } }];\n}\n\ntry {\n  const data = JSON.parse(raw.trim());\n  if (typeof data !== 'object' || data === null || Array.isArray(data)) {\n    return [{ json: { parseOk: false, errors: ['Parsed JSON must be an object'], stage: 'parse', categorizeAttempt } }];\n  }\n  return [{ json: { parseOk: true, data, categorizeAttempt } }];\n} catch (error) {\n  return [{ json: { parseOk: false, errors: [`Invalid JSON: ${error.message}`], stage: 'parse', categorizeAttempt } }];\n}"
+        "jsCode": "// Each loop has its own attempt count, so they stay two nodes.\nfunction currentCategorizeAttempt() {\n  try {\n    if ($('Code — Decide Categorize Retry').isExecuted) {\n      const n = $('Code — Decide Categorize Retry').first().json.categorizeAttempt;\n      if (typeof n === 'number' && n >= 1) return n;\n    }\n  } catch (_) { /* Decide never ran this execution */ }\n  return 1;\n}\n\nconst categorizeAttempt = currentCategorizeAttempt();\nconst raw = $input.first().json.content?.[0]?.text ?? $input.first().json.text ?? '';\n\nif (!raw.trim()) {\n  return [{ json: { parseOk: false, errors: ['Empty response from hosted AI'], stage: 'parse', categorizeAttempt } }];\n}\n\ntry {\n  const data = JSON.parse(raw.trim());\n  if (typeof data !== 'object' || data === null || Array.isArray(data)) {\n    return [{ json: { parseOk: false, errors: ['Parsed JSON must be an object'], stage: 'parse', categorizeAttempt } }];\n  }\n  return [{ json: { parseOk: true, data, categorizeAttempt } }];\n} catch (error) {\n  return [{ json: { parseOk: false, errors: [`Invalid JSON: ${error.message}`], stage: 'parse', categorizeAttempt } }];\n}"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1255,14 +1255,14 @@
       "main": [
         [
           {
-            "node": "Claude — Extract Receipt",
+            "node": "Hosted AI — Extract Receipt",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Claude — Extract Receipt": {
+    "Hosted AI — Extract Receipt": {
       "main": [
         [
           {
@@ -1335,7 +1335,7 @@
       "main": [
         [
           {
-            "node": "Claude — Categorize Line Items",
+            "node": "Hosted AI — Categorize Line Items",
             "type": "main",
             "index": 0
           }
@@ -1353,7 +1353,7 @@
         ]
       ]
     },
-    "Claude — Categorize Line Items": {
+    "Hosted AI — Categorize Line Items": {
       "main": [
         [
           {
@@ -1615,7 +1615,7 @@
       "main": [
         [
           {
-            "node": "Claude — Extract Receipt",
+            "node": "Hosted AI — Extract Receipt",
             "type": "main",
             "index": 0
           }
@@ -1644,7 +1644,7 @@
       "main": [
         [
           {
-            "node": "Claude — Categorize Line Items",
+            "node": "Hosted AI — Categorize Line Items",
             "type": "main",
             "index": 0
           }

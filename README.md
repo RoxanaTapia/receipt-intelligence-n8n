@@ -79,13 +79,13 @@ cd receipt-intelligence-n8n
 cp .env.example .env
 ```
 
-Set `N8N_BASIC_AUTH_PASSWORD` in `.env`. Set `ANTHROPIC_API_KEY` before you run a receipt. The workflows call hosted AI.
+Set `N8N_BASIC_AUTH_PASSWORD` in `.env`. Set `HOSTED_AI_API_KEY` to your Hosted AI API key before you run a receipt. The workflows call hosted AI. Use text-based PDFs. The live path reads text from the page.
 
 ```bash
 docker compose up -d
 ```
 
-The editor is at [http://localhost:5678](http://localhost:5678). Import [workflows/receipt-pdf-ingest.json](workflows/receipt-pdf-ingest.json) and run it. The sample PDFs are already mounted. [workflows/hello-world.json](workflows/hello-world.json) is a first run, and it does not need the key.
+The editor is at [http://localhost:5678](http://localhost:5678). Import [workflows/receipt-pdf-ingest.json](workflows/receipt-pdf-ingest.json), attach the Hosted AI API credential on both Hosted AI nodes, and run it. The sample PDFs are already mounted. [workflows/hello-world.json](workflows/hello-world.json) is a first run, and it does not need the key. Full steps: [Run it locally](docs/n8n-setup.md).
 
 To see the totals, start the [API](https://github.com/RoxanaTapia/receipt-intelligence-api) as well. Those steps are in [Run it with the API](docs/integration.md). The API needs Python 3.11 or newer.
 
