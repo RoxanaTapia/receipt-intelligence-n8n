@@ -1,6 +1,6 @@
 # PDF extraction pipeline
 
-End-to-end guide: sample PDF → Claude extraction → validated receipt JSON.
+End-to-end guide: text-based sample PDF → hosted AI extraction → validated receipt JSON. The live path reads text from the page.
 
 **Workflow:** [`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) (`Receipt — Ingest PDF`)
 
@@ -10,7 +10,7 @@ End-to-end guide: sample PDF → Claude extraction → validated receipt JSON.
 Manual Trigger
   → Read Binary File — Sample Receipt
   → Extract from File — PDF to Text
-  → Claude — Extract Receipt
+  → Hosted AI — Extract Receipt
   → Code — Parse Receipt JSON
   → IF — Parse OK
   → Code — Validate & Normalize Receipt
@@ -25,17 +25,17 @@ PDF extraction ends at **`Set — Normalized Receipt`**. The full ingest workflo
 |-------|------|------|
 | Input | `Read Binary File — Sample Receipt` | Load PDF from `/home/node/.n8n-files/` |
 | Text | `Extract from File — PDF to Text` | PDF → plain text (`$json.text`) |
-| AI | `Claude — Extract Receipt` | Receipt text → JSON object |
-| Parse | `Code — Parse Receipt JSON` | Parse Claude output; set `parseOk` |
+| AI | `Hosted AI — Extract Receipt` | Receipt text → JSON object |
+| Parse | `Code — Parse Receipt JSON` | Parse hosted AI output; set `parseOk` |
 | Branch | `IF — Parse OK` | Route on `parseOk === true` |
 | Validate | `Code — Validate & Normalize Receipt` | Schema check + normalization; set `valid` |
 | Branch | `IF — Valid Receipt` | Route on `valid === true` |
-| Retry | `Code — Decide Extract Retry` → `IF — Extract Retry` | On parse/validation failure: re-ask Claude up to 3 attempts, else error Set |
+| Retry | `Code — Decide Extract Retry` → `IF — Extract Retry` | On parse/validation failure: re-ask hosted AI up to 3 attempts, else error Set |
 | Output | `Set — Normalized Receipt` | Validated extracted JSON; input to categorization |
 
 ## Error path
 
-Claude extract allows **at most 3 attempts** (1 initial + 2 retries) for the extract Claude path. Parse or validation failure with attempts remaining re-invokes **`Claude — Extract Receipt`** with text rehydrated from **`Extract from File — PDF to Text`**. After 3 failures, the run ends on **`Set — Validation Error`**:
+Hosted AI extract allows **at most 3 attempts** (1 initial + 2 retries) for the extract hosted AI path. Parse or validation failure with attempts remaining re-invokes **`Hosted AI — Extract Receipt`** with text rehydrated from **`Extract from File — PDF to Text`**. After 3 failures, the run ends on **`Set — Validation Error`**:
 
 | Field | Meaning |
 |-------|---------|
@@ -91,4 +91,4 @@ Runtime JSON from the full pipeline (categorized) appears on the host at `data/r
 | [data/README.md](../data/README.md) | Receipt JSON store |
 | [integration.md](integration.md) | Full-stack demo after persist |
 | [samples/README.md](../samples/README.md) | Sample PDFs |
-| [n8n-claude-standards.md](n8n-claude-standards.md) | Claude vs deterministic nodes |
+| [n8n-workflow-standards.md](n8n-workflow-standards.md) | Hosted AI vs deterministic nodes |

@@ -1,6 +1,6 @@
 # Receipt data store
 
-Categorized receipt JSON written by the [`receipt-pdf-ingest`](../workflows/receipt-pdf-ingest.json) workflow after Claude extraction, validation, categorization, and persistence.
+Categorized receipt JSON written by the [`receipt-pdf-ingest`](../workflows/receipt-pdf-ingest.json) workflow after hosted AI extraction, validation, categorization, and persistence.
 
 ## Directory layout
 
@@ -31,7 +31,7 @@ Runtime files use a hybrid pattern:
 
 ### Content hash
 
-The hash is computed from **canonical JSON** — not Claude's raw output:
+The hash is computed from **canonical JSON** — not the hosted AI raw output:
 
 - Keys in order: `date`, `line_items`, `merchant`, `total`
 - `line_items` sorted by `description`
@@ -61,7 +61,7 @@ The filename date is the **receipt transaction date**, not the run time. The mid
 | Question | How to answer it |
 |----------|------------------|
 | Which file is from my latest run? | Check `categorized_at` inside the file, or `ls -lt data/receipts/*.json` |
-| Why two files for one receipt? | Usually unstable `merchant`, line items, or categories from Claude |
+| Why two files for one receipt? | Usually unstable `merchant`, line items, or categories from hosted AI |
 | Can I clean up old runs? | Delete stale hash-named files locally (gitignored) |
 
 ## Docker paths

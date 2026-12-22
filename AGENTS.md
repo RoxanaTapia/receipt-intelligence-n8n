@@ -2,7 +2,7 @@
 
 ## What we're building
 
-These are the n8n workflows behind the Receipt Intelligence demo at [receipt-intelligence-demo](https://github.com/RoxanaTapia/receipt-intelligence-demo). A workflow reads a PDF receipt, asks Claude for the merchant, date, total, and line items, puts a spending category on each line, and writes one JSON file under `data/receipts/`. The sibling [API](https://github.com/RoxanaTapia/receipt-intelligence-api) reads that folder. Start with [README.md](README.md).
+These are the n8n workflows behind the Receipt Intelligence demo at [receipt-intelligence-demo](https://github.com/RoxanaTapia/receipt-intelligence-demo). A workflow reads a text-based PDF receipt, asks hosted AI for the merchant, date, total, and line items, puts a spending category on each line, and writes one JSON file under `data/receipts/`. The sibling [API](https://github.com/RoxanaTapia/receipt-intelligence-api) reads that folder. Start with [README.md](README.md).
 
 ## How a change happens
 

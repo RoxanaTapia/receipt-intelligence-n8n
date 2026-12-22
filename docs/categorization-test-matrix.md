@@ -4,7 +4,7 @@ Edge-case verification for Module 3 line-item categorization.
 
 **Upstream:** production prompt in [categorization-prompts.md](categorization-prompts.md); taxonomy in [categorization-schema.md](categorization-schema.md).
 
-**Runtime:** `Claude — Categorize Line Items` in [`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json).
+**Runtime:** `Hosted AI — Categorize Line Items` in [`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json).
 
 ## Purpose
 
@@ -22,13 +22,13 @@ Prompt changes happen **only** where this matrix shows consistent drift across r
 
 ## How to fill in the matrix
 
-Follow these steps for each receipt below. You need a running n8n instance with `ANTHROPIC_API_KEY` set — see [n8n-setup.md](n8n-setup.md).
+Follow these steps for each receipt below. You need a running n8n instance with `HOSTED_AI_API_KEY` set — see [n8n-setup.md](n8n-setup.md).
 
 ### 1. Start n8n
 
 ```bash
 cp .env.example .env   # if you have not already
-# Set N8N_BASIC_AUTH_PASSWORD and ANTHROPIC_API_KEY in .env
+# Set N8N_BASIC_AUTH_PASSWORD and HOSTED_AI_API_KEY in .env
 docker compose up -d
 ```
 
@@ -38,7 +38,7 @@ Open [http://localhost:5678](http://localhost:5678) and log in.
 
 1. **Workflows** → **Add workflow** → **Import from file**
 2. Select [`workflows/receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json)
-3. Confirm Anthropic credentials are configured on **`Claude — Categorize Line Items`** (same pattern as Module 2)
+3. Confirm Hosted AI API credentials are configured on **`Hosted AI — Categorize Line Items`** (same pattern as Module 2)
 
 ### 3. Run a receipt through the pipeline
 
@@ -66,13 +66,13 @@ For each line item in the tables below:
 
 If any row is ⚠️ or ❌ on **both** runs for the same wrong category, note it when handing back to the agent — that is a prompt gap candidate.
 
-If only Run 1 ≠ Run 2 (both plausible), note it under **Known limitations** — bounded Claude retries fix parse/validation failures, not valid-but-different category drift.
+If only Run 1 ≠ Run 2 (both plausible), note it under **Known limitations** — bounded hosted AI retries fix parse/validation failures, not valid-but-different category drift.
 
 ### Fixture shortcut (Receipt 1 only)
 
 [`data/receipts/example.json`](../data/receipts/example.json) is committed extracted JSON (no PDF). To test categorization in isolation:
 
-1. Temporarily point **`Claude — Categorize Line Items`** input at the fixture (or run from **`Set — Normalized Receipt`** with a manual test payload matching `example.json`).
+1. Temporarily point **`Hosted AI — Categorize Line Items`** input at the fixture (or run from **`Set — Normalized Receipt`** with a manual test payload matching `example.json`).
 2. Or run `03-small.pdf` — it produces the same line items as `example.json`.
 
 ---
@@ -178,8 +178,8 @@ Document here after testing — do not block the PR for these:
 
 | Limitation | Notes |
 |------------|-------|
-| **Non-determinism** | Claude may return different valid categories on repeat runs for borderline items |
-| **Bounded Claude retries** | Parse/validation failures retry up to **3 attempts** per Claude stage, then `Set — Categorization Error` — retries do not re-roll a *valid* but drifted category |
+| **Non-determinism** | Hosted AI may return different valid categories on repeat runs for borderline items |
+| **Bounded hosted AI retries** | Parse/validation failures retry up to **3 attempts** per hosted AI stage, then `Set — Categorization Error` — retries do not re-roll a *valid* but drifted category |
 | **Extraction variance** | Different `merchant` strings or line splits from Module 2 change which rows appear; compare categories for matching descriptions. Observed on `01-food-homedeco.pdf` and `02-vegetables-weighted.pdf`: `LEERG. MW V. ST` extracted despite exclusion rules; date/total differed across runs on `01-food-homedeco.pdf` |
 | **Abbreviated seasonal SKUs** | Labels like `WINTER EDITION` omit product type — few-shot examples teach domain context (e.g. REWE salad mix → `food`) |
 

@@ -96,7 +96,7 @@ NN-<short-description>_original.pdf
 | `04-article-discount_original.pdf` | `04-article-discount.pdf` |
 | *(synthetic — no original)* | `05-demo-basket.pdf` |
 
-**Why keep originals locally:** re-run real-world OCR/layout scenarios, refresh anonymized fixtures, and compare extraction drift against authentic receipts — without committing PII to git.
+**Why keep originals locally:** re-run real-world layout scenarios, refresh anonymized fixtures, and compare extraction drift against authentic receipts — without committing PII to git.
 
 Originals are gitignored and **not** on the Compose samples mount. Copy one into the container only if you need a local operator experiment:
 

@@ -1,11 +1,21 @@
 # Run it locally
 
-Start the editor on your machine, import a workflow, and run a sample receipt.
+Start n8n on your machine, import a workflow, and run a sample receipt. This is the self-hosted client handoff path.
+
+The client provides:
+
+- Docker and n8n (this repo's Compose file starts n8n)
+- Their own Hosted AI API key
+- Text-based PDFs
+
+The live path reads text from the PDF. Scans and image-only files are out of scope.
 
 ## Prerequisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose v2)
 - A terminal and a web browser
+- A Hosted AI API key from the client
+- Text-based receipt PDFs (the committed samples are text-based)
 
 ## Quick start
 
@@ -15,10 +25,11 @@ Start the editor on your machine, import a workflow, and run a sample receipt.
    cp .env.example .env
    ```
 
-2. **Set a strong password** in `.env`:
+2. **Set a strong password and the Hosted AI API key** in `.env`:
 
    ```bash
    N8N_BASIC_AUTH_PASSWORD=your-strong-password-here
+   HOSTED_AI_API_KEY=your-hosted-ai-api-key
    ```
 
 3. **Start n8n**:
@@ -30,6 +41,8 @@ Start the editor on your machine, import a workflow, and run a sample receipt.
 4. **Open the UI**: [http://localhost:5678](http://localhost:5678)
 
    Log in with the credentials from `.env` (`N8N_BASIC_AUTH_USER` / `N8N_BASIC_AUTH_PASSWORD`).
+
+5. **Create the Hosted AI credential** in n8n, named `Hosted AI — Receipt Intelligence`, using the key from `.env`. After you import the ingest workflow, attach that credential on **`Hosted AI — Extract Receipt`** and **`Hosted AI — Categorize Line Items`**. The key in `.env` is not enough on its own. The nodes read the n8n credential.
 
 ## Verify it works
 
@@ -60,7 +73,7 @@ Data persists in the `n8n_data` Docker volume across restarts.
 | `N8N_BASIC_AUTH_ACTIVE` | Require login before using the UI | `true` |
 | `N8N_BASIC_AUTH_USER` | Basic auth username | `admin` |
 | `N8N_BASIC_AUTH_PASSWORD` | Basic auth password (**required**) | — |
-| `ANTHROPIC_API_KEY` | Anthropic API key for Claude nodes | — |
+| `HOSTED_AI_API_KEY` | Client Hosted AI API key. Copy it into the n8n credential after import | — |
 | `API_BASE_URL` | Sibling FastAPI base URL (analytics/Q&A HTTP; Module 5+) | `http://host.docker.internal:8000` |
 
 See `.env.example` for a copy-paste template.
@@ -156,7 +169,7 @@ Code — Show Analytics Summary
 |------|----------------|
 | Demo call | **`HTTP Request — POST Demo Questions`** uses that fixed body (not user input) |
 | Visible output | Open **`Code — Show Demo Q&A Answer`**: `demo` is `true`, `answer` is set (or `meta` shows a refusal), plus routing fields (`intent`, `categories`, `time_range`) |
-| API Anthropic | Sibling FastAPI needs `ANTHROPIC_API_KEY` for `POST /questions` — `/health` and `/analytics/*` can succeed without it; Q&A cannot. See the [API Q&A setup](https://github.com/RoxanaTapia/receipt-intelligence-api/blob/main/docs/question-answering.md#setup-and-curl) |
+| API Hosted AI key | Sibling FastAPI needs its Hosted AI API key for `POST /questions`. `/health` and `/analytics/*` can succeed without it. Q&A cannot. See the [API Q&A setup](https://github.com/RoxanaTapia/receipt-intelligence-api/blob/main/docs/question-answering.md#setup-and-curl) |
 
 ### Post-persist failure modes
 
@@ -166,7 +179,7 @@ HTTP Request nodes use a **5s timeout**, **continue-on-fail**, and **bounded ret
 |-----------|----------------|--------------|
 | Connection refused / timeout / 5xx after retries exhausted (any post-persist HTTP step) | **`Set — API Error`** | `valid: false`, `stage: "api"`, `errors` with the failure message |
 | API up but empty store / persisted file missing from coverage | **`Set — Empty Coverage`** | `valid: false`, `stage: "coverage"` — stops before summary/Q&A (no fake analytics success; **not** retried as a transport blip) |
-| Missing API `ANTHROPIC_API_KEY` on demo Q&A | **`Set — API Error`** | Same API error branch after `POST /questions` |
+| Missing API Hosted AI API key on demo Q&A | **`Set — API Error`** | Same API error branch after `POST /questions` |
 
 A successful write under `data/receipts/` stays on disk in all of these cases, including while HTTP retries run and after a final API error.
 
@@ -203,13 +216,14 @@ After editing a workflow in the UI: **⋯** → **Download** (or **Export**). Sa
 
 ### Run the PDF ingest workflow
 
-[`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) runs the full ingest path: PDF → Claude extraction → categorization → validated JSON on disk → post-persist API smoke (coverage, analytics summary, demo Q&A). Node walkthroughs: [pdf-extraction.md](pdf-extraction.md) → [categorization.md](categorization.md). Full-stack demo: [integration.md](integration.md).
+[`receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) runs the full ingest path: text-based PDF → hosted AI extraction → categorization → validated JSON on disk → post-persist API smoke (coverage, analytics summary, demo Q&A). Node walkthroughs: [pdf-extraction.md](pdf-extraction.md) → [categorization.md](categorization.md). Full-stack demo: [integration.md](integration.md).
 
-1. Set `ANTHROPIC_API_KEY` in `.env` and restart n8n if you have not already.
+1. Set `HOSTED_AI_API_KEY` in `.env` and restart n8n if you have not already.
 2. Import the workflow (see **Import a workflow** above).
-3. Confirm sample PDFs are mounted read-only at `/home/node/.n8n-files/samples` (Compose maps `./samples/receipts`). No `docker cp` for the demo sample.
-4. **Operator (Manual Trigger):** open the workflow → **Execute workflow**. Resolves the default allowlisted sample (`03-small`).
-5. Confirm a hash-named JSON file appears in `data/receipts/` on your host (see [data/README.md](../data/README.md)).
+3. Create the n8n credential `Hosted AI — Receipt Intelligence` with the client key, and attach it on **`Hosted AI — Extract Receipt`** and **`Hosted AI — Categorize Line Items`**.
+4. Confirm sample PDFs are mounted read-only at `/home/node/.n8n-files/samples` (Compose maps `./samples/receipts`). No `docker cp` for the demo sample.
+5. **Operator (Manual Trigger):** open the workflow → **Execute workflow**. Resolves the default allowlisted sample (`03-small`).
+6. Confirm a hash-named JSON file appears in `data/receipts/` on your host (see [data/README.md](../data/README.md)).
 
 To try another allowlisted sample via webhook, pass `{ "sample": "<id>" }` (see **Demo sample webhook** below). Operators can also change the default by editing **Code — Resolve Sample Path**.
 
@@ -258,7 +272,7 @@ To try another allowlisted sample via webhook, pass `{ "sample": "<id>" }` (see 
   "ok": false,
   "error": "pipeline_failed",
   "stage": "parse",
-  "errors": ["Claude did not return valid JSON after 3 attempts"]
+  "errors": ["hosted AI did not return valid JSON after 3 attempts"]
 }
 ```
 
@@ -280,6 +294,7 @@ curl -sS -X POST http://n8n:5678/webhook/receipt-demo-ingest \
 |---------|-------------|
 | Port 5678 already in use | Change `N8N_PORT` in `.env` (e.g. `5679`) and update `WEBHOOK_URL` to match |
 | `N8N_BASIC_AUTH_PASSWORD` error on start | Create `.env` from `.env.example` and set a password |
+| Hosted AI node fails after import | Create credential `Hosted AI — Receipt Intelligence` with the client key and attach it on both Hosted AI nodes |
 | Container exits immediately | Run `docker compose logs n8n` and check for env or port conflicts |
 | Fresh start (wipe workflows) | `docker compose down -v` (**deletes** the `n8n_data` volume) |
 | Read Binary File: "Access to the file is not allowed" | n8n only allows paths under `/home/node/.n8n-files`. Confirm Compose mounts `samples/receipts` → `/home/node/.n8n-files/samples` and recreate the container |
@@ -296,4 +311,4 @@ curl -sS -X POST http://n8n:5678/webhook/receipt-demo-ingest \
 | [categorization.md](categorization.md) | Categorization and persist |
 | [data/README.md](../data/README.md) | Receipt JSON store |
 | [samples/README.md](../samples/README.md) | Sample PDFs |
-| [n8n-claude-standards.md](n8n-claude-standards.md) | Claude vs deterministic nodes |
+| [n8n-workflow-standards.md](n8n-workflow-standards.md) | Hosted AI vs deterministic nodes |

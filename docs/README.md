@@ -5,7 +5,7 @@ Guides for the Receipt Intelligence n8n repo — setup, ingest pipeline, and loc
 ## Reading order
 
 1. **[n8n-setup.md](n8n-setup.md)** — Start Docker n8n, env vars, import workflows
-2. **[pdf-extraction.md](pdf-extraction.md)** — PDF → Claude extract → validated receipt JSON
+2. **[pdf-extraction.md](pdf-extraction.md)** — PDF → hosted AI extract → validated receipt JSON
 3. **[categorization.md](categorization.md)** — Categories on line items → persist to disk
 4. **[data/README.md](../data/README.md)** — Filename hash, timestamps, re-run behavior
 5. **[n8n-setup.md — API contract](n8n-setup.md#n8n--api-integration-contract)** — Shared disk vs HTTP; post-persist steps and failure modes
@@ -24,7 +24,7 @@ For analytics and natural-language Q&A details, use the sibling [receipt-intelli
 | [categorization-schema.md](categorization-schema.md) | Spending category taxonomy and output schema |
 | [categorization-prompts.md](categorization-prompts.md) | Production categorization prompt and few-shots |
 | [categorization-test-matrix.md](categorization-test-matrix.md) | Edge-case verification matrix |
-| [n8n-claude-standards.md](n8n-claude-standards.md) | Claude vs deterministic nodes; parse → validate |
+| [n8n-workflow-standards.md](n8n-workflow-standards.md) | Hosted AI vs deterministic nodes; parse, then validate |
 | [../data/README.md](../data/README.md) | Receipt JSON store contract |
 | [../samples/README.md](../samples/README.md) | Anonymized PDF fixtures and privacy rules |
 | [../workflows/](../workflows/) | Version-controlled workflow exports |

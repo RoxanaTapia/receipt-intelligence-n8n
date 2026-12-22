@@ -8,15 +8,15 @@ Module 3 contract: spending categories and the JSON shape for categorized receip
 
 ## Role of this document
 
-This file is the **source of truth** for acceptable categorized output. It is not sent to Claude at runtime.
+This file is the **source of truth** for acceptable categorized output. It is not sent to hosted AI at runtime.
 
 | Consumer | How it uses this doc |
 |----------|----------------------|
-| **Prompt author** (#41) | Copies category list, definitions, and output shape into the Claude node prompt |
+| **Prompt author** (#41) | Copies category list, definitions, and output shape into the hosted AI node prompt |
 | **Validator** (#42) | Encodes allowed categories and required fields in a Code node |
 | **Verifier / agents** | Checks PRs and workflow output against the contract |
 
-Claude receives a **distilled prompt** (short instructions in the workflow node) plus receipt JSON — not this markdown file.
+Hosted AI receives a **distilled prompt** (short instructions in the workflow node) plus receipt JSON — not this markdown file.
 
 ## Category taxonomy
 
@@ -110,7 +110,7 @@ Follow the same error pattern as Module 2: `valid`, `errors`, `stage` (`"parse"`
 
 ## Prompt hints (for #41)
 
-When distilling this contract into a Claude prompt, include at minimum:
+When distilling this contract into a hosted AI prompt, include at minimum:
 
 - The five allowed category names
 - One-line definitions (from the taxonomy table)
@@ -122,7 +122,7 @@ Few-shot examples for ambiguous German labels: [categorization-prompts.md](categ
 ## Related docs
 
 - [PDF extraction pipeline](pdf-extraction.md) — input schema before categories
-- [n8n + Claude standards](n8n-claude-standards.md) — prompt structure and parse → validate
+- [n8n workflow standards](n8n-workflow-standards.md) — prompt structure and parse → validate
 - [Categorization prompts](categorization-prompts.md) — production prompt and few-shot examples
 - [Categorization pipeline](categorization.md) — categorization and persistence
 - [Categorization test matrix](categorization-test-matrix.md) — edge-case verification
