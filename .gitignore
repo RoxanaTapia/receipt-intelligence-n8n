@@ -17,6 +17,10 @@ data/receipts/private/*
 # macOS
 .DS_Store
 
+# Local batch PDFs and delivery files
+samples/batches/
+data/batches/
+
 # Python (future FastAPI work)
 __pycache__/
 *.py[cod]
