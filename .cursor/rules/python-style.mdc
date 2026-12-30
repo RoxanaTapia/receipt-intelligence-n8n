@@ -6,9 +6,8 @@ alwaysApply: false
 
 # Python style
 
-- Prefer the simplest code that does the job.
-- Small functions, clear names, and type hints on public functions.
-- Use `pathlib.Path` and f-strings.
+- Prefer the simplest code that does the job. Match the code that is already here.
+- Use `pathlib.Path`, f-strings, and short functions. Add a type hint where it makes a signature clearer.
 - Keep docstrings short. Say why when the why is not obvious.
-- Ruff checks this repo. Line length is 100. The selected rules are E, F, and I. Settings live in [pyproject.toml](../../pyproject.toml).
-- Formatting does not change behaviour.
+- Ruff lives in [pyproject.toml](../../pyproject.toml). Run `ruff check .` and `ruff format --check .`. Formatting does not change behaviour.
+- Settings and commands are in [AGENTS.md](../../AGENTS.md).

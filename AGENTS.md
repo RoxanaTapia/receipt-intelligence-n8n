@@ -24,12 +24,15 @@ These are the n8n workflows behind the Receipt Intelligence demo at [receipt-int
 | [docs/categorization.md](docs/categorization.md) | Categories on each line |
 | [docs/contributing.md](docs/contributing.md) | Notes for people who ship or run this locally |
 | [workflows/](workflows/) | Exported workflows: hello-world and receipt-pdf-ingest |
+| [scripts/](scripts/) | Batch PDF runner |
 | [data/README.md](data/README.md) | Receipt JSON written to disk |
 | [samples/README.md](samples/README.md) | Sample receipt PDFs |
 | [samples/po/](samples/po/) | Sample purchase-order PDFs and their answer key |
-| [docker-compose.yml](docker-compose.yml) | Local n8n |
+| [deploy/](deploy/) | Local n8n start files |
+| [docker-compose.yml](docker-compose.yml) | Root Compose file. It includes `deploy/` |
 | [.env.example](.env.example) | Env names. Real secrets stay in `.env`, which is not committed |
-| [tests/](tests/) | Automated tests |
+| [tests/](tests/) | Automated tests, grouped by the folder they cover |
+| [tests/README.md](tests/README.md) | How to run the tests |
 | [.github/workflows/tests.yml](.github/workflows/tests.yml) | The same tests on GitHub |
 | [.cursor/rules/](.cursor/rules/) | Rules for agents |
 | [pyproject.toml](pyproject.toml) | Ruff settings |
@@ -41,12 +44,13 @@ From the repo root:
 
 ```bash
 python -m unittest discover -s tests -v
+python -m pytest tests/scripts/test_batch_runner.py -v
 python -m pip install ruff
 ruff check .
 ruff format --check .
 ```
 
-The unit tests check the purchase-order samples. They also check that every file in `workflows/` parses and holds no embedded credential. GitHub Actions runs these commands on every pull request and on every push to main.
+The unit tests check the purchase-order samples, the docs, and the deploy files. They also check that every file in `workflows/` parses and holds no embedded credential. The batch tests check the 25-PDF and 100-PDF runner. GitHub Actions runs these commands on every pull request and on every push to main.
 
 ## For the agents
 

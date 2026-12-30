@@ -1,11 +1,21 @@
-## What
+🎯 Goal: #
 
-What you want, in a few plain sentences.
+Use the goal number, or `🎯 Goal: No parent`.
 
-## Acceptance criteria
+## 🎯 Why
 
-- One result, as a plain bullet.
+What is wrong or missing.
 
-## Out of scope
+## 🛠️ What
+
+What this card changes. One issue is one pull request.
+
+Out of scope:
 
 - What this change leaves as it is.
+
+## ✅ Done when
+
+- [ ] The change is in place
+- [ ] Style checks and automated tests pass
+- [ ] This ships in one pull request. Merge waits for Roxana.
