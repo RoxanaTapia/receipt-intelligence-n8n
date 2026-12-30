@@ -18,7 +18,7 @@ pip install reportlab
 python samples/po/generate_purchase_orders.py
 ```
 
-The JSON block at the end is the same key. `tests/test_po_samples.py` reads it.
+The JSON block at the end is the same key. `tests/samples/test_po_samples.py` reads it.
 
 ## Files
 

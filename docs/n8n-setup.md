@@ -12,7 +12,7 @@ The live path reads text from the PDF. Scans and image-only files are out of sco
 
 ## Prerequisites
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose v2)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine) with Docker Compose 2.20 or newer, because the root Compose file uses `include`
 - A terminal and a web browser
 - A Hosted AI API key from the client
 - Text-based receipt PDFs (the committed samples are text-based)
@@ -32,7 +32,7 @@ The live path reads text from the PDF. Scans and image-only files are out of sco
    HOSTED_AI_API_KEY=your-hosted-ai-api-key
    ```
 
-3. **Start n8n**:
+3. **Start n8n** from the repo root. The root Compose file reads the root `.env` from `cp .env.example .env`:
 
    ```bash
    docker compose up -d
@@ -221,7 +221,7 @@ After editing a workflow in the UI: **⋯** → **Download** (or **Export**). Sa
 1. Set `HOSTED_AI_API_KEY` in `.env` and restart n8n if you have not already.
 2. Import the workflow (see **Import a workflow** above).
 3. Create the n8n credential `Hosted AI — Receipt Intelligence` with the client key, and attach it on **`Hosted AI — Extract Receipt`** and **`Hosted AI — Categorize Line Items`**.
-4. Confirm sample PDFs are mounted read-only at `/home/node/.n8n-files/samples` (Compose maps `./samples/receipts`). No `docker cp` for the demo sample.
+4. Confirm sample PDFs are mounted read-only at `/home/node/.n8n-files/samples` (Compose maps `../samples/receipts`). No `docker cp` for the demo sample.
 5. **Operator (Manual Trigger):** open the workflow → **Execute workflow**. Resolves the default allowlisted sample (`03-small`).
 6. Confirm a hash-named JSON file appears in `data/receipts/` on your host (see [data/README.md](../data/README.md)).
 
