@@ -25,7 +25,7 @@ PUBLIC_TEXT = [
     README,
     ROOT / "AGENTS.md",
     ROOT / ".env.example",
-    ROOT / "docker-compose.yml",
+    ROOT / "deploy" / "docker-compose.yml",
     ROOT / "data" / "README.md",
     ROOT / "samples" / "README.md",
     *sorted(DOCS.glob("*.md")),
@@ -86,7 +86,7 @@ class HandoffDocsTest(unittest.TestCase):
         setup = (DOCS / "n8n-setup.md").read_text(encoding="utf-8")
         readme = README.read_text(encoding="utf-8")
         env_example = (ROOT / ".env.example").read_text(encoding="utf-8")
-        compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+        compose = (ROOT / "deploy" / "docker-compose.yml").read_text(encoding="utf-8")
 
         for text in (setup, readme, env_example, compose):
             self.assertIn("HOSTED_AI_API_KEY", text)
