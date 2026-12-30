@@ -71,7 +71,7 @@ The file on disk is the handoff. After it is saved, the workflow checks coverage
 ### Import and run
 
 1. Import [`workflows/receipt-pdf-ingest.json`](../workflows/receipt-pdf-ingest.json) (see [Import a workflow](n8n-setup.md#import-a-workflow)). Attach credential `Hosted AI — Receipt Intelligence` on both Hosted AI nodes.
-2. Confirm Compose bind-mounts `samples/receipts/` → `/home/node/.n8n-files/samples` (see [docker-compose.yml](../docker-compose.yml)). Recreate if you upgraded from a pre-mount setup: `docker compose up -d`.
+2. Confirm Compose bind-mounts `samples/receipts/` → `/home/node/.n8n-files/samples` (see [deploy/docker-compose.yml](../deploy/docker-compose.yml)). Recreate if you upgraded from a pre-mount setup: `docker compose up -d`.
 3. **Operator path:** open the workflow → **Execute workflow** (Manual Trigger). Default sample is `03-small`.
 4. **Demo path:** activate the workflow, then `POST` the [demo sample webhook](n8n-setup.md#demo-sample-webhook) (Compose DNS `http://n8n:5678/...`).
 5. Confirm a hash-named JSON file under `data/receipts/` on the host ([data/README.md](../data/README.md)).
