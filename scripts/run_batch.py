@@ -19,6 +19,8 @@ if str(SCRIPTS) not in sys.path:
 
 from run_folder import run_batch  # noqa: E402
 
+# The real steps live in run_folder.py and process_pdf.py.
+
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Extract, categorize, and export a PDF batch.")

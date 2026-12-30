@@ -19,6 +19,8 @@ if str(SCRIPTS) not in sys.path:
 
 from write_batch import generate_batch  # noqa: E402
 
+# The real steps live in write_batch.py.
+
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a 25-PDF or 100-PDF text batch.")
