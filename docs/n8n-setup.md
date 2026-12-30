@@ -32,7 +32,7 @@ The live path reads text from the PDF. Scans and image-only files are out of sco
    HOSTED_AI_API_KEY=your-hosted-ai-api-key
    ```
 
-3. **Start n8n** from the repo root. The root Compose file reads the root `.env` from `cp .env.example .env`:
+3. **Start n8n** from the repo root. The root `.env` from `cp .env.example .env` is required. Shell exports or `--env-file` alone are not enough:
 
    ```bash
    docker compose up -d

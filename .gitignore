@@ -21,7 +21,7 @@ data/receipts/private/*
 samples/batches/
 data/batches/
 
-# Python (future FastAPI work)
+# Python
 __pycache__/
 *.py[cod]
 *$py.class

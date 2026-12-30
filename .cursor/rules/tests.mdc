@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Tests
 
-- Run the commands under Tests in [AGENTS.md](../../AGENTS.md) before a pull request.
+- Run the commands in [AGENTS.md](../../AGENTS.md#tests) and [tests/README.md](../../tests/README.md) before a pull request.
 - GitHub Actions runs those commands on every pull request and on every push to main.
 - When a test fails, fix the project. Do not weaken the test to make it pass.
 - Every workflow JSON file must parse.
