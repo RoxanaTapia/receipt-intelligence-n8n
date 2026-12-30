@@ -17,6 +17,7 @@ These are the n8n workflows behind the Receipt Intelligence demo at [receipt-int
 | Path | What it is |
 |---|---|
 | [README.md](README.md) | What the workflows do |
+| [CHANGELOG.md](CHANGELOG.md) | What changed |
 | [docs/README.md](docs/README.md) | Reading order for the guides |
 | [docs/n8n-setup.md](docs/n8n-setup.md) | Local n8n and the API contract |
 | [docs/integration.md](docs/integration.md) | Run n8n and the API together |
