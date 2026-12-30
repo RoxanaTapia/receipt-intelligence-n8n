@@ -1,13 +1,14 @@
-"""Write and read simple text-based PDFs.
+"""Write simple text-based PDFs for the batch fixtures.
 
-The writer emits uncompressed Helvetica pages so a batch fixture stays
-selectable text. The reader uses pypdf when it is installed, and falls back
-to a small stream scan for the PDFs this repo writes.
+Story: a generated receipt stays selectable text on one Helvetica page.
+Steps:
+1. Escape the line text.
+2. Draw each line, including blank lines.
+3. Assemble a one-page PDF.
 """
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 
 PAGE_WIDTH = 612
@@ -17,27 +18,9 @@ TOP = 744
 LINE_HEIGHT = 14
 FONT_SIZE = 11
 
-STREAM_TEXT = re.compile(rb"\((?:\\.|[^\\)])*\)\s*Tj")
-PDF_STRING = re.compile(rb"\((?:\\.|[^\\)])*\)")
-
 
 def pdf_escape(value: str) -> str:
     return value.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-
-
-def pdf_unescape(raw: bytes) -> str:
-    text = raw[1:-1].decode("latin-1")
-    out: list[str] = []
-    index = 0
-    while index < len(text):
-        char = text[index]
-        if char == "\\" and index + 1 < len(text):
-            out.append(text[index + 1])
-            index += 2
-            continue
-        out.append(char)
-        index += 1
-    return "".join(out)
 
 
 def write_text_pdf(path: Path, lines: list[str], title: str = "Sample document") -> None:
@@ -83,17 +66,6 @@ def write_blank_pdf(path: Path) -> None:
     path.write_bytes(_assemble(objects))
 
 
-def extract_pdf_text(path: Path) -> str:
-    """Return selectable text, or an empty string when the page has none."""
-    data = path.read_bytes()
-    if not data.startswith(b"%PDF"):
-        raise ValueError(f"{path.name} is not a PDF")
-    text = _extract_with_pypdf(path)
-    if text.strip():
-        return text
-    return _extract_from_streams(data)
-
-
 def _page_stream(lines: list[str]) -> bytes:
     commands = ["BT", f"/F1 {FONT_SIZE} Tf", f"{LEFT} {TOP} Td"]
     for index, line in enumerate(lines):
@@ -126,23 +98,3 @@ def _assemble(objects: list[bytes]) -> bytes:
     parts.append(trailer.encode("ascii"))
     parts.append(f"startxref\n{xref_at}\n%%EOF\n".encode("ascii"))
     return b"".join(parts)
-
-
-def _extract_with_pypdf(path: Path) -> str:
-    try:
-        from pypdf import PdfReader
-    except ImportError:
-        return ""
-    reader = PdfReader(str(path))
-    pages = [(page.extract_text() or "") for page in reader.pages]
-    return "\n".join(pages)
-
-
-def _extract_from_streams(data: bytes) -> str:
-    lines: list[str] = []
-    for match in STREAM_TEXT.finditer(data):
-        raw = PDF_STRING.search(match.group(0))
-        if raw is None:
-            continue
-        lines.append(pdf_unescape(raw.group(0)))
-    return "\n".join(lines)
