@@ -13,7 +13,7 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PO_DIR = ROOT / "samples" / "po"
 README = PO_DIR / "README.md"
 MONEY = Decimal("0.01")

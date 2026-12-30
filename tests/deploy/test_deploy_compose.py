@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ROOT_COMPOSE = ROOT / "docker-compose.yml"
 DEPLOY_COMPOSE = ROOT / "deploy" / "docker-compose.yml"
 
