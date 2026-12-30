@@ -46,15 +46,19 @@ Each line gets a spending category, so the totals can be added from the lines yo
 workflows/
 ├── receipt-pdf-ingest.json    Read the PDF, a category on every line, one record saved
 └── hello-world.json           A first run, so you know the editor works
+scripts/                       Batch PDF runner
 samples/
 ├── receipts/                  Anonymized receipt PDFs
 └── po/                        Fictional purchase orders, and their answer key
 data/
 └── receipts/                  Saved receipt JSON, plus one committed example
 docs/                          Setup, reading a PDF, categories, running with the API
-tests/                         Automated tests
-docker-compose.yml             Local editor
+tests/                         Automated tests, grouped by the folder they cover
+deploy/                        Local n8n start files
+docker-compose.yml             Root Compose file. It includes deploy/
 .env.example                   Names only. Secrets stay in .env
+AGENTS.md                      Project guide
+CHANGELOG.md                   What changed
 ```
 
 Plain code checks that the record has a merchant, a date, and a category on every line before the file is written. A category is one of food, snacks, drinks, household, or other. That file is what the totals are added from.
@@ -73,6 +77,8 @@ Each change is its own issue and pull request that I review and merge, with auto
 
 ## ▶️ Run it yourself
 
+You need Docker Compose 2.20 or newer. Always start from the repo root Compose file. The root `.env` is required.
+
 ```bash
 git clone https://github.com/RoxanaTapia/receipt-intelligence-n8n.git
 cd receipt-intelligence-n8n
@@ -89,4 +95,14 @@ The editor is at [http://localhost:5678](http://localhost:5678). Import [workflo
 
 To see the totals, start the [API](https://github.com/RoxanaTapia/receipt-intelligence-api) as well. Those steps are in [Run it with the API](docs/integration.md). The API needs Python 3.11 or newer.
 
-[Run it locally](docs/n8n-setup.md) · [Run it with the API](docs/integration.md) · [License](LICENSE)
+Automated tests, from the repo root:
+
+```bash
+python -m unittest discover -s tests -v
+python -m pytest tests/scripts/test_batch_runner.py -v
+python -m pip install ruff
+ruff check .
+ruff format --check .
+```
+
+[Run it locally](docs/n8n-setup.md) · [Run it with the API](docs/integration.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)

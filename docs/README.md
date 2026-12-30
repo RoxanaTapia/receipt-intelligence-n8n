@@ -33,5 +33,6 @@ For analytics and natural-language Q&A details, use the sibling [receipt-intelli
 ## Related
 
 - Root overview: [../README.md](../README.md)
+- What changed: [../CHANGELOG.md](../CHANGELOG.md)
 - Contributors and operators: [contributing.md](contributing.md)
 - How a change happens: [../AGENTS.md](../AGENTS.md)
