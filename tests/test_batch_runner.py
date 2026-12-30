@@ -20,9 +20,9 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from batch_catalog import mismatch_indexes  # noqa: E402
-from generate_batch_pdfs import generate_batch  # noqa: E402
-from pdf_text import write_blank_pdf  # noqa: E402
-from run_batch import run_batch  # noqa: E402
+from run_folder import run_batch  # noqa: E402
+from write_batch import generate_batch  # noqa: E402
+from write_pdf import write_blank_pdf  # noqa: E402
 
 CATEGORIES = {"food", "snacks", "drinks", "household", "other"}
 
