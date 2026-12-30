@@ -11,4 +11,4 @@ Repo tidy. Workflow behaviour is unchanged.
 - Moved the local n8n start files into `deploy/`. The root Compose file still starts n8n (#119).
 - Grouped tests by the folder they cover (#120).
 - Updated the agent guide, Cursor rules, and GitHub templates to match the repo (#121).
-- Refreshed the README folder map and run commands, and added this changelog (#115).
+- Refreshed the README folder map and run commands, and added this changelog (#122).

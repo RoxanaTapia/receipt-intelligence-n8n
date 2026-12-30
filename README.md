@@ -57,6 +57,8 @@ tests/                         Automated tests, grouped by the folder they cover
 deploy/                        Local n8n start files
 docker-compose.yml             Root Compose file. It includes deploy/
 .env.example                   Names only. Secrets stay in .env
+.github/                       Issue and pull request templates, and the same tests on GitHub
+.cursor/                       Rules for agents
 AGENTS.md                      Project guide
 CHANGELOG.md                   What changed
 ```
